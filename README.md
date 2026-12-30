@@ -87,7 +87,7 @@ Mit dem .NET SDK (8 oder neuer) und [NSIS](https://nsis.sourceforge.io), unter L
 
     bash bauen.sh fertig
 
-Dieselbe Programmdatei läuft mit dem .NET Framework 3.5 von Windows 7 und mit dem .NET Framework 4 von Windows 8 bis 11. Bei jeder Änderung baut GitHub das Programm und probiert den Installer auf echtem Windows aus: installieren, nachführen, darüber installieren, deinstallieren (`test/windows.ps1`).
+Dieselbe Programmdatei läuft mit dem .NET Framework 3.5 von Windows 7 und mit dem .NET Framework 4 von Windows 8 bis 11. Ein automatischer Test auf GitHub ist eingerichtet, aber noch nicht durchgelaufen. Er soll den Installer unter Windows Server ausprobieren: installieren, nachführen, darüber installieren, deinstallieren (`test/windows.ps1`).
 
 ## Lizenz
 
