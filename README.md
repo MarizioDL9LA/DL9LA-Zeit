@@ -49,6 +49,28 @@ Ungetestet, also dafür gebaut, aber noch von niemandem ausprobiert:
 
 Läuft es bei dir, oder läuft es nicht? Eine kurze Meldung unter [Issues](../../issues) hilft allen weiter.
 
+## Mac und Linux
+
+Das Programm gibt es nur für Windows. Mac und Linux halten die Uhr von Haus aus schon genau genug, dort reicht es, den Zeitserver einzutragen.
+
+**Mac:** Im Terminal eingeben, danach das Mac-Passwort:
+
+    sudo systemsetup -setnetworktimeserver zeit.dl9la.de
+
+Oder von Hand: „Systemeinstellungen“, „Allgemein“, „Datum & Uhrzeit“, dort bei der Quelle `zeit.dl9la.de` eintragen.
+
+**Linux** mit systemd-timesyncd, zum Beispiel Debian, Raspberry Pi OS und Ubuntu bis 24.04:
+
+    sudo mkdir -p /etc/systemd/timesyncd.conf.d
+    printf '[Time]\nNTP=zeit.dl9la.de ptbtime1.ptb.de\n' | sudo tee /etc/systemd/timesyncd.conf.d/zeit.conf
+    sudo systemctl restart systemd-timesyncd
+
+Ob es klappt, zeigt `timedatectl timesync-status`.
+
+**Linux** mit chrony, zum Beispiel Fedora: in `/etc/chrony.conf` (bei Debian und Ubuntu `/etc/chrony/chrony.conf`) diese Zeile ergänzen und chrony neu starten:
+
+    server zeit.dl9la.de iburst prefer
+
 ## Datenschutz
 
 Das Programm fragt nur die eingetragenen Zeitserver nach der Uhrzeit. Diese sehen dabei wie bei jeder Internetverbindung deine IP-Adresse. Sonst wird nichts verschickt, auch nicht die Uhrzeit deines PCs. Es sucht nicht selbst nach neuen Versionen.
