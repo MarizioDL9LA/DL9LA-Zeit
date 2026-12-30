@@ -57,7 +57,7 @@ Das Programm gibt es nur für Windows. Mac und Linux halten die Uhr von Haus aus
 
     sudo systemsetup -setnetworktimeserver zeit.dl9la.de
 
-Oder von Hand: „Systemeinstellungen“, „Allgemein“, „Datum & Uhrzeit“, dort bei der Quelle `zeit.dl9la.de` eintragen.
+Oder von Hand: „Systemeinstellungen“, „Allgemein“, „Datum & Uhrzeit“, „Datum und Uhrzeit automatisch einstellen“ einschalten, daneben auf den Knopf klicken und `zeit.dl9la.de` eintragen.
 
 **Linux** mit systemd-timesyncd, zum Beispiel Debian, Raspberry Pi OS und Ubuntu bis 24.04:
 
