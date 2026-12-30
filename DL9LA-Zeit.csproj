@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- .NET 3.5 ist bei Windows 7 dabei; die .config lässt dieselbe Datei auch mit dem .NET 4 von Windows 8 bis 11 laufen -->
+    <TargetFramework>net35</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DL9LA-Zeit</AssemblyName>
+    <RootNamespace>DL9LAZeit</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Version>1.2.0</Version>
+    <AssemblyTitle>DL9LA Zeit</AssemblyTitle>
+    <Product>DL9LA Zeit</Product>
+    <Company>DL9LA</Company>
+    <Copyright>made by DL9LA</Copyright>
+    <ApplicationIcon>zeit.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceProcess" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+</Project>
