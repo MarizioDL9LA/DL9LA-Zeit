@@ -10,6 +10,7 @@ New-Item -ItemType Directory -Force $Aus | Out-Null
 # Die Zeitserver der Vorgabe zeigen auf Testserver, die 80 ms vorgehen
 Stop-Service w32time -Force -ErrorAction SilentlyContinue
 $vorher = Startart W32Time
+Add-Content "$env:windir\System32\drivers\etc\hosts" ''
 $n = 1; foreach ($s in 'zeit.dl9la.de','ptbtime1.ptb.de','ptbtime2.ptb.de','ptbtime3.ptb.de','time.cloudflare.com') { Add-Content "$env:windir\System32\drivers\etc\hosts" "127.0.1.$n $s"; $n++ }
 $srv = Start-Process python -ArgumentList "$PSScriptRoot\ntpfake.py",'1:0.0800:2:0:0.012','2:0.0803:1:0:0.018','3:0.0798:1:0:0.018','4:0.0801:1:0:0.019','5:0.0804:3:0:0.010' -PassThru -WindowStyle Hidden
 Start-Sleep 2

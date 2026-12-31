@@ -6,7 +6,8 @@ def lauf(port,ab,st,li,vz):
     if port<100: ip="127.0.1.%d"%port; port=123      # 1..99 = eigene Adresse, richtiger Port
     s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind((ip,port))
     while True:
-        d,a=s.recvfrom(512)
+        try: d,a=s.recvfrom(512)
+        except ConnectionResetError: continue      # Windows meldet so, dass der letzte Frager schon weg war
         zappel=random.gauss(0,.0004) if port==123 else 0
         def ntp(): t=BASIS+time.perf_counter()+ab+zappel+2208988800; return struct.pack(">II",int(t)&0xffffffff,int((t%1)*2**32))
         if st==99: s.sendto(b"\x24\x02"+b"\0"*46,a); continue      # gefälschte Antwort ohne unsere Zufallszahl
