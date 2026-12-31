@@ -41,6 +41,7 @@ Voreingestellt sind `zeit.dl9la.de`, drei Server der Physikalisch-Technischen Bu
 ## Was getestet ist
 
 - **Windows 11:** läuft
+- **Windows Server 2022 und 2025:** Installieren, Nachführen und Deinstallieren im automatischen Test
 
 Ungetestet, also dafür gebaut, aber noch von niemandem ausprobiert:
 
@@ -87,7 +88,7 @@ Mit dem .NET SDK (8 oder neuer) und [NSIS](https://nsis.sourceforge.io), unter L
 
     bash bauen.sh fertig
 
-Dieselbe Programmdatei läuft mit dem .NET Framework 3.5 von Windows 7 und mit dem .NET Framework 4 von Windows 8 bis 11. Ein automatischer Test auf GitHub ist eingerichtet, aber noch nicht durchgelaufen. Er soll den Installer unter Windows Server ausprobieren: installieren, nachführen, darüber installieren, deinstallieren (`test/windows.ps1`).
+Dieselbe Programmdatei läuft mit dem .NET Framework 3.5 von Windows 7 und mit dem .NET Framework 4 von Windows 8 bis 11. Bei jeder Änderung am Quelltext baut GitHub das Programm und probiert den Installer unter Windows Server 2022 und 2025 aus: installieren, nachführen, darüber installieren, deinstallieren (`test/windows.ps1`).
 
 ## Lizenz
 

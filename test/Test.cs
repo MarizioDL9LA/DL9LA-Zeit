@@ -1,7 +1,7 @@
 using System; using System.Collections.Generic; using System.Diagnostics;
 using DL9LAZeit;
 namespace DL9LAZeit { static class Programm { public static string Hier = ""; } }     // Ersatz, sonst hinge das ganze Fenster mit dran
-class U : IUhr { public Anker Anker() { return new Anker { Utc = DateTime.UtcNow.Ticks, Stopp = Stopwatch.GetTimestamp() }; } public double Gang(double p) { return p; } public void Stellen(double s) { } public void Freigeben() { } }
+class U : IUhr { public Anker Anker() { long alt = DateTime.UtcNow.Ticks; while (DateTime.UtcNow.Ticks == alt) { } return new Anker { Utc = DateTime.UtcNow.Ticks, Stopp = Stopwatch.GetTimestamp() }; } public double Gang(double p) { return p; } public void Stellen(double s) { } public void Freigeben() { } }
 static class T
 {
     static int fehler;

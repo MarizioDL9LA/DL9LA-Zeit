@@ -1,6 +1,7 @@
 # Falsche Zeitserver zum Testen: 127.0.0.1, je Port ein Verhalten. Aufruf: ntpfake.py port:abstand[:stratum[:li[:verzug]]] ...
 import socket,struct,sys,threading,time,random
-BASIS=time.time()-time.perf_counter()      # läuft unabhängig weiter, auch wenn das Programm die PC-Uhr nachführt
+# Die Windows-Uhr springt je nach Python nur alle 16 ms weiter: der größte Wert aus 0,1 s stammt vom Moment gleich nach einem Sprung
+BASIS=max(time.time()-time.perf_counter() for ende in [time.perf_counter()+.1] for _ in iter(lambda: time.perf_counter()<ende,False))      # läuft unabhängig weiter, auch wenn das Programm die PC-Uhr nachführt
 def lauf(port,ab,st,li,vz):
     ip="127.0.0.1"
     if port<100: ip="127.0.1.%d"%port; port=123      # 1..99 = eigene Adresse, richtiger Port
