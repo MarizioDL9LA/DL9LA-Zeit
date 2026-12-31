@@ -193,8 +193,8 @@ Section "DL9LA Zeit"
     ${EndIf}
     Sleep 500
   ${Loop}
-  File "${QUELLE}/${EXE}"
-  File "${QUELLE}/${EXE}.config"
+  File "${QUELLE}\${EXE}"
+  File "${QUELLE}\${EXE}.config"
   WriteUninstaller "$INSTDIR\Deinstallieren.exe"
   ${If} $AusN == 1
     !insertmacro Schalte nettime "NetTime"
